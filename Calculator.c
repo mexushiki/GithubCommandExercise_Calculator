@@ -11,6 +11,7 @@ double divide(double a, double b);
 double power(double base, double exp);
 double squareRoot(double num);
 double factorial(int n);
+double calculateLog(double num); // New Prototype
 
 int main() {
     int choice;
@@ -77,6 +78,16 @@ int main() {
                     printf("Result: %.0lf\n", result);
                 }
                 break;
+            case 8: // New Case
+                printf("Enter a number: ");
+                scanf("%lf", &num1);
+                if (num1 <= 0) {
+                    printf("Error: Logarithm of non-positive number is undefined!\n");
+                } else {
+                    result = calculateLog(num1);
+                    printf("Result: %.4lf\n", result);
+                }
+                break;
             case 0:
                 printf("Exiting program...\n");
                 exit(0);
@@ -97,6 +108,7 @@ void menu() {
     printf("5. Power\n");
     printf("6. Square Root\n");
     printf("7. Factorial\n");
+    printf("8. Logarithm (Base e)\n"); // Added to menu
     printf("0. Exit\n");
 }
 
@@ -106,6 +118,7 @@ double multiply(double a, double b) { return a * b; }
 double divide(double a, double b) { return a / b; }
 double power(double base, double exp) { return pow(base, exp); }
 double squareRoot(double num) { return sqrt(num); }
+double calculateLog(double num) { return log(num); } // New Definition
 double factorial(int n) {
     double fact = 1;
     for (int i = 1; i <= n; i++) {
